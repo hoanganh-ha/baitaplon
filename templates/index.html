@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSR - Cốt Truyện Chính</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #080808;
+            color: #eeeeee;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            padding: 28px 8%;
+            border-bottom: 1px solid #292929;
+            background: #101010;
+        }
+        header h1 { margin: 0; letter-spacing: 3px; font-size: 25px; }
+        header p { margin: 9px 0 0; color: #999; }
+        main { width: min(1050px, 90%); margin: 38px auto; }
+        .section-title {
+            border-left: 4px solid #b89b62;
+            padding-left: 14px;
+            margin-bottom: 26px;
+        }
+        .section-title h2 { margin: 0 0 7px; font-size: 22px; }
+        .section-title p { margin: 0; color: #999; font-size: 14px; }
+        .chapter {
+            margin: 18px 0;
+            border: 1px solid #303030;
+            background: #111;
+        }
+        .chapter summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 19px 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+        .chapter summary::-webkit-details-marker { display: none; }
+        .chapter summary:hover { background: #191919; }
+        .chapter-name { color: #b89b62; font-size: 12px; letter-spacing: 2px; }
+        .chapter h3 { margin: 6px 0 0; font-size: 19px; font-weight: 500; }
+        .place { color: #999; font-size: 13px; white-space: nowrap; }
+        .episodes { padding: 0 22px 20px; }
+        .episode {
+            border-top: 1px solid #292929;
+            padding: 16px 4px;
+        }
+        .episode h4 { margin: 0 0 8px; color: #e2c78d; font-size: 15px; }
+        .episode p { margin: 0; color: #c2c2c2; line-height: 1.7; font-size: 14px; }
+        footer {
+            text-align: center; color: #777; border-top: 1px solid #292929;
+            padding: 24px; font-size: 12px; margin-top: 55px;
+        }
+        @media (max-width: 600px) {
+            header { padding: 23px 5%; }
+            main { width: 92%; }
+            .chapter summary { padding: 16px; }
+            .place { white-space: normal; text-align: right; }
+            .episodes { padding: 0 16px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HONKAI: STAR RAIL</h1>
+        <p>Tổng hợp cốt truyện chính · Astral Express</p>
+    </header>
+
+    <main>
+        <div class="section-title">
+            <h2>NHIỆM VỤ CHÍNH</h2>
+            <p>Chọn từng chương để xem tóm tắt nội dung hành trình.</p>
+        </div>
+
+        {% for chapter in chapters %}
+        <details class="chapter">
+            <summary>
+                <div>
+                    <div class="chapter-name">{{ chapter.arc }}</div>
+                    <h3>{{ chapter.title }}</h3>
+                </div>
+                <div class="place">{{ chapter.place }}　⌄</div>
+            </summary>
+            <div class="episodes">
+                {% for name, description in chapter.episodes %}
+                <article class="episode">
+                    <h4>{{ loop.index }}. {{ name }}</h4>
+                    <p>{{ description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </details>
+        {% endfor %}
+    </main>
+
+    <footer>
+        Fan-made project · Honkai: Star Rail · Nội dung tóm tắt phục vụ mục đích tham khảo
+    </footer>
+</body>
+</html>
